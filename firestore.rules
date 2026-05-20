@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow create: if isSignedIn();
+      allow delete: if false;
+    }
+
+    match /templates/{templateId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /resumes/{resumeId} {
+      allow read, write: if isOwner(resource.data.userId);
+      allow create: if isSignedIn();
+    }
+  }
+}

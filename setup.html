@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumePro - Admin Setup</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+    .setup-container {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .setup-container h1 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+    }
+    .setup-container p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+    }
+    .btn-create {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .btn-create:hover {
+      background: #5a67d8;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+    }
+    .btn-create:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .status {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+      display: none;
+    }
+    .status.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid #22c55e;
+      color: #22c55e;
+      display: block;
+    }
+    .status.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid #ef4444;
+      color: #ef4444;
+      display: block;
+    }
+    .status.loading {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid #3b82f6;
+      color: #3b82f6;
+      display: block;
+    }
+    .warning {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 1.5rem;
+    }
+    .warning p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #fbbf24;
+    }
+    .credentials-box {
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid #22c55e;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      display: none;
+    }
+    .credentials-box h3 {
+      color: #22c55e;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .credential-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+    }
+    .credential-line:last-child {
+      border-bottom: none;
+    }
+    .credential-label {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .credential-value {
+      color: #22c55e;
+      font-family: monospace;
+      font-weight: 600;
+    }
+  </style>
+
+  <script defer src="/__/firebase/10.7.1/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/10.7.1/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/10.7.1/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/init.js"></script>
+</head>
+<body>
+  <div class="setup-container">
+    <h1>🔐 Admin Setup</h1>
+    <p>Create your first admin account to manage resume themes and analytics</p>
+
+    <form id="admin-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="Admin User">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="admin@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (min. 8 characters)</label>
+        <input type="password" id="password" required placeholder="••••••••" minlength="8">
+      </div>
+
+      <button type="submit" class="btn-create" id="create-btn">Create Admin Account</button>
+    </form>
+
+    <div class="status" id="status"></div>
+
+    <div class="credentials-box" id="credentials-box">
+      <h3>✅ Admin Account Created!</h3>
+      <div class="credential-line">
+        <span class="credential-label">Email</span>
+        <span class="credential-value" id="cred-email"></span>
+      </div>
+      <div class="credential-line">
+        <span class="credential-label">Password</span>
+        <span class="credential-value" id="cred-password"></span>
+      </div>
+      <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(34, 197, 94, 0.2);">
+        <a href="/admin.html" style="color: #22c55e; text-decoration: none; font-weight: 600;">→ Go to Admin Dashboard</a>
+      </div>
+    </div>
+
+    <div class="warning">
+      <p><strong>⚠️ Security Note:</strong> Keep these credentials secure. Store them safely before leaving this page.</p>
+    </div>
+  </div>
+
+  <script>
+    let firebaseReady = false;
+    let initAttempts = 0;
+
+    function checkFirebase() {
+      if (typeof firebase !== 'undefined') {
+        firebaseReady = true;
+      } else {
+        initAttempts++;
+        if (initAttempts < 80) {
+          setTimeout(checkFirebase, 50);
+        }
+      }
+    }
+
+    checkFirebase();
+
+    document.getElementById('admin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!firebaseReady) {
+        showStatus('Firebase not loaded. Please refresh and try again.', 'error');
+        return;
+      }
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const createBtn = document.getElementById('create-btn');
+
+      createBtn.disabled = true;
+      createBtn.innerText = 'Creating...';
+
+      try {
+        showStatus('Creating admin account...', 'loading');
+
+        // Create Firebase Auth user
+        const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+        await user.updateProfile({ displayName: name });
+
+        // Create admin document in Firestore
+        try {
+          firebase.firestore().settings({ experimentalForceLongPolling: true });
+        } catch (e) {}
+
+        await firebase.firestore().collection('users').doc(user.uid).set({
+          uid: user.uid,
+          email: email,
+          name: name,
+          role: 'admin',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // Show success
+        showStatus('✅ Admin account created successfully!', 'success');
+        document.getElementById('cred-email').innerText = email;
+        document.getElementById('cred-password').innerText = password;
+        document.getElementById('credentials-box').style.display = 'block';
+        document.getElementById('admin-form').style.display = 'none';
+
+      } catch (error) {
+        console.error('Error:', error);
+        showStatus('❌ Error: ' + error.message, 'error');
+        createBtn.disabled = false;
+        createBtn.innerText = 'Create Admin Account';
+      }
+    });
+
+    function showStatus(message, type) {
+      const status = document.getElementById('status');
+      status.innerText = message;
+      status.className = 'status ' + type;
+    }
+  </script>
+</body>
+</html>

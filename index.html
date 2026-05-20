@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResumePro - Premium Resume Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/global.css" />
+  <style>
+    /* Specific styles for landing page */
+    .hero {
+      text-align: center;
+      padding: 6rem 0 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: -webkit-linear-gradient(45deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .auth-container {
+      max-width: 400px;
+      margin: 0 auto 4rem;
+      padding: 2rem;
+    }
+
+    .auth-container h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    #error-msg {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+  </style>
+
+  <!-- Firebase Reserved URLs (loads automatically in Firebase Hosting environment) -->
+  <script defer src="/__/firebase/10.7.1/firebase-app-compat.js"></script>
+  <script defer src="/__/firebase/10.7.1/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/10.7.1/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/init.js"></script>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">ResumePro</div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <h1>Build a professional resume <span>in minutes</span></h1>
+        <p>Create, customize, and experiment with multiple professional templates. Stand out from the crowd and land your dream job.</p>
+      </section>
+
+      <section class="auth-container glass-panel">
+        <h2>Get Started</h2>
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+          <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+        </div>
+
+        <div id="error-msg"></div>
+
+        <form id="auth-form">
+          <div class="form-group" id="name-group" style="display: none;">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="you@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;" id="submit-btn">
+            Login
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/auth.js?v=4"></script>
+</body>
+</html>
